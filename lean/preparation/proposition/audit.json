@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index one selects two, index two selects three, and index seven selects seventeen.",
+      "clause": "prime",
+      "conclusion": "For each positive k the selected prime is the corresponding kth prime in the source.",
+      "definitions": "Nat.nth Nat.Prime enumerates natural primes from zero, so the definition subtracts one from the positive source index.",
+      "dependencies": "Mathlib.Data.Nat.Nth and Mathlib.Data.Nat.Prime.Defs provide the required enumeration and predicate.",
+      "hypotheses": "The positive-index premise rules out zero where natural subtraction would otherwise alias the first prime.",
+      "nonvacuity": "The independently generated increasing prime list begins two, three, five, seven, eleven, thirteen, seventeen.",
+      "quantifiers": "Each positive prime index k is quantified separately, with the primes in increasing order.",
+      "scope_and_credit": "A397208 line five gives the count relative to the nth prime; A397209 line five uses the same index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the indexed prime is two, its smaller candidates are zero and one, both rejected.",
+      "clause": "smaller",
+      "conclusion": "The range represents exactly all possible strictly smaller primes, without including the indexed prime itself.",
+      "definitions": "List.range of the indexed prime contains every natural number strictly below that prime once.",
+      "dependencies": "Natural list ranges and filtering implement a finite count without quotienting the different smaller primes.",
+      "hypotheses": "Primality is required of each candidate, so zero and one in the list contribute nothing.",
+      "nonvacuity": "For the indexed prime seventeen the independently recovered qualifying smaller primes are three and eleven.",
+      "quantifiers": "The finite count ranges over all natural candidate smaller primes below the indexed prime.",
+      "scope_and_credit": "The companion entry A397208 line five explicitly requires the smaller prime to be strictly below the indexed one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the second indexed prime three, adding two gives five, which fails the divisibility condition.",
+      "clause": "integer",
+      "conclusion": "The filtered candidates are precisely those whose sum with the indexed prime is four times a prime integer.",
+      "definitions": "The test uses natural divisibility by four before primality of the natural quotient, avoiding a truncated noninteger division.",
+      "dependencies": "Nat.Prime, natural divisibility and quotient suffice to express exact divisibility and the prime quotient.",
+      "hypotheses": "The indexed prime is fixed by the outer definition and the smaller candidate must itself be prime.",
+      "nonvacuity": "At seventeen, adding three gives twenty and adding eleven gives twenty-eight, whose quarters are five and seven.",
+      "quantifiers": "Each smaller-prime candidate is tested individually for the required quarter of the sum.",
+      "scope_and_credit": "The A397208 definition on line five and reduction on lines six and seven supply this integer interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For index one and index two the count is zero; the first occurrence of one is index three.",
+      "clause": "count",
+      "conclusion": "The equality requires exactly the requested count, rather than merely a lower bound on qualifying primes.",
+      "definitions": "The count is the length of the filtered list of distinct smaller primes, not the number of prime values visited.",
+      "dependencies": "List.filter and List.length count finite distinct elements and classical decision is sufficient to type the proposition.",
+      "hypotheses": "Each candidate smaller prime is included only if the sum is divisible by four and its quotient is prime.",
+      "nonvacuity": "Independent enumeration gives count two at index seven, with the two qualifying smaller primes three and eleven.",
+      "quantifiers": "The equality is imposed for an arbitrary nonnegative requested count and each candidate positive prime index.",
+      "scope_and_credit": "Line five of A397209 composes the count in A397208 with the desired value; both pinned definitions were inspected.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is included and has witness index one; higher counts such as fifty-three have checked finite witnesses.",
+      "clause": "all",
+      "conclusion": "The target seeks a realizing index for every requested count, with no restriction to those already observed.",
+      "definitions": "The count is a nonnegative natural length, so this quantifier exactly matches the source nonnegative integers.",
+      "dependencies": "Natural-number quantification gives the entire nonnegative domain without a separate coercion guard.",
+      "hypotheses": "No lower bound excluding zero or finite upper bound is imposed on the requested count.",
+      "nonvacuity": "The first fifty-four counts are verified but do not establish the unbounded quantifier.",
+      "quantifiers": "Every natural count, including zero, lies in the domain of the range conjecture.",
+      "scope_and_credit": "A397209 line six and A397208 line ten explicitly state every nonnegative integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Count zero is attained at index one; count two has index seven as an explicit witness.",
+      "clause": "exists",
+      "conclusion": "The existential condition expresses precisely membership in the range of the indexed count function.",
+      "definitions": "The witness predicate requires a positive index and equality of its corresponding count to the requested value.",
+      "dependencies": "Existential natural quantification and the earlier typed count encode the original conjecture.",
+      "hypotheses": "No particular prime or fixed upper bound on the witness is supplied in the conjecture.",
+      "nonvacuity": "All fifty-four printed values supply real finite witnesses, and the remaining unbounded assertion is open.",
+      "quantifiers": "For each independently chosen count there exists a possibly different natural prime index.",
+      "scope_and_credit": "A397209 line six states occurrence in A397208; the pinned OMA statement has this same existence condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At requested count zero the first index is one, so the earlier-positive-index condition has no cases.",
+      "clause": "least",
+      "conclusion": "The conjunction establishes minimality as well as existence for the selected index.",
+      "definitions": "The least index means an attained count with all earlier positive indices excluded.",
+      "dependencies": "Natural order and the count predicate suffice; if the count occurs, well-ordering of naturals provides the least index.",
+      "hypotheses": "The selected index is positive and realizes the desired count; no monotonicity of the count function is assumed.",
+      "nonvacuity": "The first count two occurs at index seven and none of the first six indices realizes it.",
+      "quantifiers": "Every earlier positive index is quantified with a strict upper bound given by the selected index.",
+      "scope_and_credit": "A397209 line five states smallest index and lines seven through nine give examples that were independently reproduced.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Minus one cannot equal the integer cast of a positive index; the two branches are disjoint.",
+      "clause": "missing",
+      "conclusion": "The sentinel is permitted precisely under the missing-index condition, preserving the total relation even if the conjecture fails.",
+      "definitions": "The integer minus one is a sentinel for the absence of any realizing index.",
+      "dependencies": "Integer arithmetic and a universal natural quantifier distinguish the sentinel from every positive witness.",
+      "hypotheses": "The alternative requires actual absence of the count at every positive index; a finite search failure is insufficient.",
+      "nonvacuity": "Each of the first fifty-four counts has a checked witness, so the missing branch is false for those values.",
+      "quantifiers": "All positive prime indices are universally excluded in the alternate branch for the given requested count.",
+      "scope_and_credit": "Line five of revision eight includes the sentinel and line thirty credits Jianing Song for the escape clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A negative sentinel cannot satisfy the positive-index equality when a witness exists; zero is also excluded as an index.",
+      "clause": "output",
+      "conclusion": "The biconditional ensures uniqueness of the first occurrence and makes the extra conclusion equivalent to existence of a realizing index.",
+      "definitions": "The huberFirst relation includes both the least positive index and the absent-count sentinel cases.",
+      "dependencies": "The proof can use natural well-ordering, integer casts, and the definitions of equality and least occurrence.",
+      "hypotheses": "The universal existence of a realizing index prevents the absent case, and natural well-ordering supplies the least realizing index.",
+      "nonvacuity": "For count two the verified least index seven gives the unique signed output seven; earlier indices all fail.",
+      "quantifiers": "For every requested count the resulting index is selected existentially, and every possible signed output is tested by a biconditional.",
+      "scope_and_credit": "Line five specifies the first-index relation and line six states the range conjecture. The strengthened formulation follows by well-ordering.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f1e7b941999e96671c55565f02f282147972aa599b43029eef45e37d2bde6e47",
+  "repository": "lean4human/L4H-20261223-215929-7DA8-HuberPrimeCountRange",
+  "reviewer_operation": "site-review-CJfQba36TXqeMDJn4hjNt_LiB3QjAuWI4tHCb1QOnBY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The range proposition carries the exact count definition and quantifies over every nonnegative count with a positive index witnessing equality. By natural well-ordering, that count has a least positive realizing index, and the first-occurrence relation holds for exactly the integer cast of that index. Conversely the witnessing equality already proves occurrence. The added uniqueness clause is therefore equivalent to the original range conjecture.",
+  "source_digest": "f865188fe52cc9c206f9f2595d82f5027bcdbb7d26ce505ece8dc0b7a62eed19",
+  "target_id": "proposition"
+}
